@@ -15,6 +15,7 @@ export const login = (email, password) =>
 export const logout = () => signOut(auth);
 
 export const onAuthChange = (callback) => onAuthStateChanged(auth, callback);
+export const subscribeToAuth = onAuthChange;
 
 // Retourne une clé de translations.js
 export const getErrorKey = (error) => {

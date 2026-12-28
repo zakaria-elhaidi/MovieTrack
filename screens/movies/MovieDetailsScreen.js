@@ -43,6 +43,7 @@ export default function MovieDetailsScreen({ route }) {
       release_date: movieData.release_date,
       vote_average: movieData.vote_average,
       genre_ids: movieData.genres ? movieData.genres.map((genre) => genre.id) : [],
+      genres: movieData.genres || [],
     };
   }
 

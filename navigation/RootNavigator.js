@@ -16,12 +16,15 @@ const TITLES = {
 };
 
 export default function RootNavigator({ user }) {
-  const { theme } = useTheme();
+  const { isDark, colors } = useTheme();
+  const base = isDark ? DarkTheme : DefaultTheme;
+  // Couleurs bordeaux appliquées aux en-têtes et à la barre d'onglets
+  const navTheme = { ...base, colors: { ...base.colors, ...colors } };
   const { language } = useLanguage();
   const t = TITLES[language] || TITLES.fr;
 
   return (
-    <NavigationContainer theme={theme === 'dark' ? DarkTheme : DefaultTheme}>
+    <NavigationContainer theme={navTheme}>
       {user ? (
         <Stack.Navigator>
           <Stack.Screen name="Main" component={MainTabNavigator} options={{ headerShown: false }} />

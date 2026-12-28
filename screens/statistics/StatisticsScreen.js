@@ -21,7 +21,7 @@ function StatCard({ label, value, color, borderColor }) {
 }
 
 export default function StatisticsScreen() {
-  const films = useSelector((state) => state.watched.films);
+  const films = useSelector((state) => state.watched.items);
   const { language } = useLanguage();
   const { colors } = useNavTheme();
   const t = TEXTS[language] || TEXTS.fr;
